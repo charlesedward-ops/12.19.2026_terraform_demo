@@ -1,0 +1,66 @@
+# ============================================================
+# .gitignore — SEIR Foundations labs (Terraform + Python + Slack)
+# Put this file in the ROOT of your repo so it covers every folder.
+# ============================================================
+
+# ---------- Terraform ----------
+# Provider plugins and module cache (hundreds of MB, re-downloaded by `terraform init`)
+**/.terraform/*
+
+# State files — can contain secrets and resource details. Never commit.
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files — often hold secrets or account-specific values
+*.tfvars
+*.tfvars.json
+
+# Local override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Saved plans (`terraform plan -out=...`)
+*.tfplan
+tfplan
+
+# CLI config
+.terraformrc
+terraform.rc
+
+# Provider binaries accidentally copied into a project folder
+terraform-provider-*
+*.exe
+
+# NOTE: .terraform.lock.hcl is intentionally NOT ignored — commit it,
+# so everyone uses the same provider version.
+
+# ---------- Secrets ----------
+.env
+.env.*
+!.env.example
+!*.env.example
+*.pem
+*.key
+*.ppk
+credentials
+.aws/
+
+# ---------- Python ----------
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# ---------- Editors / OS ----------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
